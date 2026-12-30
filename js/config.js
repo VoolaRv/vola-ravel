@@ -28,7 +28,7 @@ if (window.emailjs && EMAILJS_CONFIG.PUBLIC_KEY !== "YOUR_EMAILJS_PUBLIC_KEY") {
 
 /* Infos du site Vola Ravel — à vérifier / adapter */
 const SITE_CONFIG = {
-  CONTACT_EMAIL: "v.volaravel@gmail.com",
+  CONTACT_EMAIL: "volaravelcompany@gmail.com",
   /* Numéros de réception des paiements Mobile Money (à remplacer) */
   PAYMENTS: [
     { id: "mvola",  name: "MVola",        number: "038 94 337 25" },
