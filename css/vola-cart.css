@@ -1,0 +1,70 @@
+/* VOLA RAVEL — panier & paiement (classes préfixées vr-, sans conflit avec style.css) */
+body.vr-lock { overflow: hidden; }
+.vr-cart-btn { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-strong); background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .2s; }
+.vr-cart-btn:hover, .vr-cart-btn.has-items { border-color: var(--gold); color: var(--gold); }
+.vr-cart-btn svg { width: 19px; height: 19px; }
+.vr-badge { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--gold); color: #0A0A0A; font: 600 .68rem/18px var(--font-mono); text-align: center; display: none; }
+.vr-cart-btn.has-items .vr-badge { display: block; }
+
+.vr-overlay { position: fixed; inset: 0; z-index: 900; background: rgba(0,0,0,.65); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: opacity .25s; }
+.vr-overlay.open { opacity: 1; visibility: visible; }
+.vr-overlay--center { z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+
+.vr-cart { position: fixed; top: 0; right: 0; bottom: 0; z-index: 950; width: min(420px, 100%); background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column; transform: translateX(100%); transition: transform .3s; }
+.vr-cart.open { transform: none; }
+.vr-cart__head { display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; border-bottom: 1px solid var(--border); }
+.vr-cart__head h3 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; }
+.vr-x { background: none; border: 1px solid var(--border); border-radius: 50%; width: 30px; height: 30px; color: var(--text); cursor: pointer; flex-shrink: 0; }
+.vr-x:hover { border-color: var(--gold); color: var(--gold); }
+.vr-cart__body { flex: 1; overflow-y: auto; padding: 8px 22px; }
+.vr-empty { color: var(--text-muted); text-align: center; padding: 40px 0; }
+.vr-item { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.vr-item__name { margin: 0 0 4px; font-weight: 600; }
+.vr-item__price { margin: 0; color: var(--gold); font-family: var(--font-mono); font-size: .85rem; }
+.vr-qty { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; font-size: .85rem; }
+.vr-qty button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border-strong); background: none; color: var(--text); cursor: pointer; }
+.vr-cart__foot { padding: 18px 22px 22px; border-top: 1px solid var(--border); display: grid; gap: 12px; }
+.vr-cart__total { display: flex; justify-content: space-between; align-items: baseline; }
+.vr-cart__total strong { font-family: var(--font-mono); font-size: 1.2rem; color: var(--gold); }
+.vr-cart__foot .btn:disabled { opacity: .45; cursor: not-allowed; }
+.vr-note { margin: 0; font-size: .82rem; color: var(--text-muted); }
+.vr-note a { color: var(--gold); text-decoration: underline; }
+
+.vr-modal { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; width: min(500px, 100%); max-height: 92vh; overflow-y: auto; box-shadow: 0 32px 80px rgba(0,0,0,.5); }
+.vr-pay { padding: 20px 22px 26px; display: grid; gap: 14px; }
+.vr-pay__sum { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; font-size: .88rem; }
+.vr-pay__sum div { display: flex; justify-content: space-between; gap: 12px; }
+.vr-pay__tot { border-top: 1px solid var(--border); padding-top: 8px; font-weight: 700; color: var(--gold); }
+.vr-label { margin: 0; font-size: .82rem; font-weight: 600; color: var(--text-soft); }
+.vr-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.vr-method { padding: 10px 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); cursor: pointer; font-size: .85rem; }
+.vr-method.active { border-color: var(--gold); background: var(--gold-soft); }
+.vr-pay__how { font-size: .86rem; color: var(--text-muted); }
+.vr-pay__how p { margin: 0 0 8px; }
+.vr-pay__how code { display: block; font-family: var(--font-mono); font-size: 1.05rem; color: var(--gold); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; }
+.vr-pay__how ol { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.vr-check { display: flex; gap: 10px; align-items: flex-start; font-size: .84rem; color: var(--text-soft); }
+.vr-check a { color: var(--gold); text-decoration: underline; }
+.vr-pay__done { padding: 32px 24px 36px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.vr-pay__done[hidden], .vr-pay[hidden] { display: none; }
+.vr-pay__tick { width: 56px; height: 56px; border-radius: 50%; background: var(--gold); color: #0A0A0A; font-size: 1.8rem; display: grid; place-items: center; margin: 0; }
+.vr-pay__done h4 { font-family: var(--font-display); font-size: 1.3rem; margin: 0; }
+.vr-pay__done p { color: var(--text-muted); margin: 0; }
+
+.vr-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 1200; background: var(--surface-2); border: 1px solid var(--gold); color: var(--text); padding: 11px 20px; border-radius: 999px; font-size: .88rem; box-shadow: 0 8px 24px rgba(0,0,0,.4); transition: opacity .35s; }
+.vr-toast--out { opacity: 0; }
+
+/* Réseaux sociaux : icônes SVG */
+.vola-social a svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Liens « Accès Élève » / « Diagnostic » dans le menu mobile */
+.main-nav .nav-extra { display: none; }
+.main-nav.open .nav-extra { display: block; color: var(--gold); }
+
+/* Pages annexes (légal, accès élève) */
+.vr-page { padding: 72px 0 96px; max-width: 760px; }
+.vr-page h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 8px; letter-spacing: -.02em; }
+.vr-page h2 { font-family: var(--font-display); font-size: 1.3rem; margin: 36px 0 10px; color: var(--gold); }
+.vr-page p, .vr-page li { color: var(--text-soft); line-height: 1.75; }
+.vr-page .vr-updated { color: var(--text-muted); font-size: .85rem; margin-bottom: 32px; }
+.vr-page a:not(.btn) { color: var(--gold); text-decoration: underline; }
