@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="demo.title">Démo gratuite — Ravel Music</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="vola.html" class="logo">
+      <span class="logo-mark" aria-hidden="true">
+        <span class="bar b1"></span><span class="bar b2"></span><span class="bar b3"></span><span class="bar b4"></span><span class="bar b5"></span>
+      </span>
+      <span class="logo-word">Ravel<em>Music</em></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="vola.html#academy" data-i18n="nav.academy">Académie</a>
+      <a href="vola.html#coaching" data-i18n="nav.coaching">Coaching</a>
+      <a href="vola.html#library" data-i18n="nav.library">Bibliothèque</a>
+      <a href="vola.html#marketplace" data-i18n="nav.marketplace">Boutique</a>
+      <a href="vente.html" data-i18n="nav.pricing">Offres</a>
+      <a href="demo.html" aria-current="page" data-i18n="nav.demo">Démo gratuite</a>
+      <a href="vola.html#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <div class="header-tools">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Basculer le thème" title="Thème clair / sombre">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.3 4.3l1.7 1.7M18 18l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.3 19.7l1.7-1.7M18 6l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+      <a href="vente.html" class="btn btn-primary btn-small" data-i18n="nav.pricing">Offres</a>
+      <button type="button" class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-compact">
+    <div class="wrap hero-inner">
+      <p class="eyebrow" data-i18n="demo.eyebrow">Essai gratuit</p>
+      <h1 class="hero-title" style="font-size:clamp(2rem,5vw,3.2rem)" data-i18n="demo.title">Téléchargez un extrait gratuit d'Ravel Music</h1>
+      <p class="hero-sub" data-i18n="demo.lead">Avant de vous engager, testez la qualité de nos contenus : une leçon vidéo complète ou un pack de sons, offerts, sans engagement.</p>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
+
+  <section class="section">
+    <div class="wrap demo-wrap">
+
+      <div class="demo-copy">
+        <h2 class="section-title" data-i18n="demo.includesTitle" style="font-size:1.4rem">Ce que vous recevez</h2>
+        <ul class="demo-includes">
+          <li data-i18n="demo.inc1">Un module vidéo complet du cours « Devenir un chanteur complet »</li>
+          <li data-i18n="demo.inc2">Un pack de 5 boucles piano libres de droits pour vos compositions</li>
+          <li data-i18n="demo.inc3">Un e-mail récapitulatif avec vos liens de téléchargement</li>
+        </ul>
+      </div>
+
+      <div class="demo-form-wrap">
+        <form class="contact-form" id="demoForm" novalidate>
+          <h2 class="section-title" data-i18n="demo.formTitle" style="font-size:1.25rem">Recevoir mon contenu gratuit</h2>
+
+          <div class="form-row">
+            <label for="d-name" data-i18n="form.name">Nom complet</label>
+            <input type="text" id="d-name" name="user_name" required>
+          </div>
+          <div class="form-row">
+            <label for="d-email" data-i18n="form.email">E-mail</label>
+            <input type="email" id="d-email" name="user_email" required>
+          </div>
+          <div class="form-row">
+            <label for="d-choice" data-i18n="demo.choiceLabel">Que souhaitez-vous recevoir en priorité ?</label>
+            <select id="d-choice" name="demo_choice">
+              <option value="lesson" data-i18n="demo.choiceLesson">Leçon vidéo — Comprendre sa voix (Module 1)</option>
+              <option value="samplepack" data-i18n="demo.choicePack">Pack de sons — 5 boucles piano gratuites</option>
+            </select>
+          </div>
+          <input type="hidden" name="request_type" value="demo_download">
+
+          <button type="submit" class="btn btn-primary" id="demoSubmitBtn" data-i18n="demo.formTitle">Recevoir mon contenu gratuit</button>
+          <p class="form-status" id="demoFormStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="demo-downloads" id="demoDownloads" hidden>
+          <p class="demo-unlocked-title" data-i18n="demo.unlockedTitle">Merci ! Vos téléchargements sont prêts</p>
+          <a class="btn btn-outline" href="assets/demo/lecon-module-1.mp4" download data-i18n="demo.downloadLesson">Télécharger la leçon vidéo</a>
+          <a class="btn btn-outline" href="assets/demo/pack-piano-5-boucles.zip" download data-i18n="demo.downloadPack">Télécharger le pack de sons</a>
+          <p class="demo-after-note" data-i18n="demo.afterNote">Un e-mail contenant ces liens vous a également été envoyé.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <span class="logo-word">Ravel<em>Music</em></span>
+      <p class="footer-tagline" data-i18n="footer.tagline">Learn. Create. Sing. Perform.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading" data-i18n="footer.platform">Plateforme</p>
+      <a href="vola.html#academy" data-i18n="nav.academy">Académie</a>
+      <a href="vola.html#coaching" data-i18n="nav.coaching">Coaching</a>
+      <a href="vente.html" data-i18n="nav.pricing">Offres</a>
+      <a href="demo.html" data-i18n="nav.demo">Démo gratuite</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading" data-i18n="footer.company">À propos</p>
+      <a href="vola.html#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading" data-i18n="footer.legal">Légal</p>
+      <a href="#" data-i18n="footer.terms">Conditions d'utilisation</a>
+      <a href="#" data-i18n="footer.privacy">Confidentialité</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 Ravel Music. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
